@@ -44,7 +44,7 @@ def main(options: argparse.Namespace) -> NoReturn:
     start_time = time.time()
     try:
         cos = EposCatalogue(options.url)
-        results = list(cos.search("beacon"))
+        results = list(cos.search(options.query))
         if len(results)>0:
 
             dist = cos.retrieve_resource(results[0].uid)
@@ -77,6 +77,7 @@ def process_arguments() -> argparse.Namespace:
 
     parser.add_argument('-t', '--timeout', help="Probe timeout", type=float, dest="timeout", default=120)
     parser.add_argument('-u', '--url', help="Catalogue isntance URL", type=str, dest="url", default='https://catalogue.envri.eu/')
+    parser.add_argument('-q', '--query', help="Text query to send to the catalogue Search API", type =str, dest='query', default='beacon')
     parser.add_argument('-v', '--version', action='version',
                     version='%(prog)s 1.0', help="Show program's version number and exit.")
     parser.add_argument('-h', '--help', action='help', default=argparse.SUPPRESS,
